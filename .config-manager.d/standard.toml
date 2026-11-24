@@ -169,6 +169,12 @@
   source      = 'configs/templates/.github/dco.yml'
   destination = '.github/dco.yml'
 
+# FUNDING
+[[files]]
+  stub        = 'configs/stubs/.github/FUNDING.yml'
+  source      = 'configs/templates/.github/FUNDING.yml'
+  destination = '.github/FUNDING.yml'
+
 # GitHub issue templates
 # https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository
 [[files]]
@@ -189,14 +195,72 @@
   destination = '.github/zizmor.yml'
 
 [[files]]
-  stub        = 'configs/stubs/.github/workflows/dependabot-auto-merge.yml'
-  source      = 'configs/templates/.github/workflows/dependabot-auto-merge.yml'
+  stub = 'configs/stubs/.github/workflows/codeql.yml'
+  source = [
+    'configs/templates/.github/workflows/__harden-hosts.yml',
+    'configs/templates/.github/workflows/__reusable-steps.yml',
+    'configs/templates/.github/workflows/codeql.yml',
+  ]
+  destination = '.github/workflows/codeql.yml'
+
+[[files]]
+  stub = 'configs/stubs/.github/workflows/dependabot-auto-merge.yml'
+  source = [
+    'configs/templates/.github/workflows/__harden-hosts.yml',
+    'configs/templates/.github/workflows/__reusable-steps.yml',
+    'configs/templates/.github/workflows/dependabot-auto-merge.yml',
+  ]
   destination = '.github/workflows/dependabot-auto-merge.yml'
+
+[[files]]
+  stub = 'configs/stubs/.github/workflows/dependency-review.yml'
+  source = [
+    'configs/templates/.github/workflows/__harden-hosts.yml',
+    'configs/templates/.github/workflows/__reusable-steps.yml',
+    'configs/templates/.github/workflows/dependency-review.yml',
+  ]
+  destination = '.github/workflows/dependency-review.yml'
+
+[[files]]
+  stub = 'configs/stubs/.github/workflows/osv-scanner.yml'
+  source = [
+    'configs/templates/.github/workflows/__harden-hosts.yml',
+    'configs/templates/.github/workflows/__reusable-steps.yml',
+    'configs/templates/.github/workflows/osv-scanner.yml',
+  ]
+  destination = '.github/workflows/osv-scanner.yml'
+
+[[files]]
+  stub = 'configs/stubs/.github/workflows/scorecard.yml'
+  source = [
+    'configs/templates/.github/workflows/__harden-hosts.yml',
+    'configs/templates/.github/workflows/__reusable-steps.yml',
+    'configs/templates/.github/workflows/scorecard.yml',
+  ]
+  destination = '.github/workflows/scorecard.yml'
+
+[[files]]
+  stub = 'configs/stubs/.github/workflows/test.yml'
+  source = [
+    'configs/templates/.github/workflows/__harden-hosts.yml',
+    'configs/templates/.github/workflows/__reusable-steps.yml',
+  ]
+  destination = '.github/workflows/test.yml'
+
+[[files]]
+  stub = 'configs/stubs/.github/workflows/trufflehog.yml'
+  source = [
+    'configs/templates/.github/workflows/__harden-hosts.yml',
+    'configs/templates/.github/workflows/__reusable-steps.yml',
+    'configs/templates/.github/workflows/trufflehog.yml',
+  ]
+  destination = '.github/workflows/trufflehog.yml'
 
 [[files]]
   stub = 'configs/stubs/.github/workflows/update-on-push.yml'
   source = [
     'configs/templates/.github/workflows/__harden-hosts.yml',
+    'configs/templates/.github/workflows/__reusable-steps.yml',
     'configs/templates/.github/workflows/update-on-push.yml',
   ]
   destination = '.github/workflows/update-on-push.yml'

@@ -4,7 +4,7 @@ fileMatchPattern: "**/*.go"
 ---
 
 <!-- @config-manager:start zdp -->
-# Zero Diagnostics Policy
+# Go Zero Diagnostics
 
 All Go source files must be free of diagnostic errors and warnings. Code is not considered complete until `getDiagnostics` reports zero issues for every file touched during a change.
 
@@ -13,6 +13,12 @@ All Go source files must be free of diagnostic errors and warnings. Code is not 
 * **Small, surgical edits** are strongly preferred over wide-scale refactoring. Without a larger spec to guide the work, keep changes minimal and focused on the specific diagnostic being resolved.
 * **Fix the problem, not the symptom.** Strongly favor resolving the root cause over suppressing the error. Suppression is a last resort reserved for cases where a fix is genuinely impossible or would introduce worse problems.
 * The goal is **zero remaining diagnostic issues** when running `golangci-lint run --fix ./...` from the project root.
+
+## Installation
+
+It is expected that `golangci-lint` is already installed and on the `$PATH`. Verify installation by running `golangci-lint version`. It should be a 2.x version. Verify this first. If the version is a 1.x version, there is a fundamental problem. Stop processing and inform the user that they have an incompatible version of `golangci-lint` on their `$PATH`.
+
+DO NOT install `golangci-lint` with `go install ...`. If necessary, only install `golangci-lint` using the official installation command, `task install:tools`. If it cannot be installed this way, halt, and provide the user an explanation.
 
 ## Verification workflow
 
@@ -136,7 +142,7 @@ assertFileRuleEqual(t, &FileRuleInput{
 
 `revive` flags boolean parameters that switch between two code paths inside a function. Renaming the parameter does not fix the diagnostic — the type and usage pattern are what the linter checks.
 
-The fix is to wrap the bool in a named options struct so the call site is self-documenting and the parameter is no longer a bare boolean. See [[Code conventions — Function parameters]] for the full pattern.
+The fix is to wrap the bool in a named options struct so the call site is self-documenting and the parameter is no longer a bare boolean. See Code conventions — Function parameters for the full pattern.
 
 ```go
 // Wrong — bare bool control flag
@@ -179,9 +185,9 @@ The fix should always rename the INNER variable, not the outer one. Choose a nam
 Line length is 120 characters. Do not break too early. Do not break too late. Common sources and fixes:
 
 * **Struct tags with `jsonschema` descriptions:** These are inherently long and cannot be broken across lines in Go. Use `// lint:ignore_length` on the same line. Remove alignment padding between tag groups to minimize length.
-* **Format strings in `fmt.Sprintf`/`fmt.Errorf`:** Break the string using `+` concatenation across lines.
-* **Long comments:** Wrap to the next line.
-* **Test string literals:** Use `+` concatenation to break across lines.
+* DO NOT ADD LINEBREAKS -- EXCEPT for after the `{` character (where the `{` character is Go code and not inside of a string). The `golangci-lint run --fix` command is responsible for wrapping lines of code.
+* **Format strings in `fmt.Sprintf`/`fmt.Errorf`:** IF -- and ONLY IF -- a line containing a Go string is still long AFTER running `golangci-lint run --fix`, you MAY break the string using `+` concatenation across lines. But ONLY under these specific circumstances.
+* **Long comments:** Comments MUST wrap at 80 characters (where a tab character (`\t`)) counts as 4 spaces. When using a `//` prefix to begin a lint comment, those two characters (plus a space) are subtracted from the 80 characters leaving 77 characters. If a word does not fit on the line completely within that 80 character limit, the comment should wrap to the next line. DO NOT wrap comments early. DO NOT wrap comments late.
 
 **Struct tag alignment:** When struct tags trigger lll, first remove all alignment padding (extra spaces between tag groups like `json:`, `jsonschema:`, `toml:`). If still over 120 chars after removing padding, add `// lint:ignore_length`.
 
@@ -189,7 +195,8 @@ Line length is 120 characters. Do not break too early. Do not break too late. Co
 
 ### Comment line length
 
-Comments, including any whitespace (where tabs count as 4 spaces), must not have individual lines longer than 80 characters. Wrap to the next line instead of continuing on the same line.
+* Wrap comment prose text at 80 characters. This is a hard limit — do not exceed it, but also do not wrap early (use the full width).
+* URLs in comments are exempt from the 80-character limit. Never break a URL across lines.
 
 Wrong:
 
@@ -274,6 +281,18 @@ Using `fmt.Println`, `fmt.Printf`, `fmt.Print`, `fmt.Sprintln`, `fmt.Sprintf`, `
 ### Suppression comment scope
 
 `lint:allow_unhandled` suppresses `gosec` G104 but does NOT suppress `errcheck`. `lint:allow_defer_close` suppresses `errcheck` but does NOT suppress `gosec`. When both linters flag the same unhandled error, prefer handling the error properly (e.g., `if closeErr := f.Close(); closeErr != nil { t.Fatal(closeErr) }`) rather than stacking suppression comments.
+
+### Preferred libraries
+
+* Use `github.com/alitto/pond` for pooling and concurrency of network connections.
+* Use `github.com/aws/aws-sdk-go-v2` for communicating with AWS.
+* Use `github.com/go-openapi/testify` for test assertions.
+* Use `github.com/pelletier/go-toml/v2` for processing TOML.
+* Use `github.com/yuin/goldmark` for processing Markdown.
+* Use `go.uber.org/multierr` for handling multiple errors at a time.
+* Use `go.yaml.in/yaml/v4` for processing YAML.
+* Use `math/rand/v2` for random numbers.
+* Use modern Go error handling instead of `github.com/pkg/errors` or `github.com/go-errors/errors`.
 
 ## Code conventions
 

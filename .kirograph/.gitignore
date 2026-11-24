@@ -18,14 +18,16 @@ orama.json
 
 # Database directories
 # @config-manager:start kg-dir
-pglite/
+db-writers/
 lancedb/
+pglite/
 qdrant/
 typesense/
 # @config-manager:end kg-dir
 
 # @config-manager:start kg-files
 .session-id
+*.json
 *.jsonl
 kirograph.lock
 # @config-manager:end kg-files

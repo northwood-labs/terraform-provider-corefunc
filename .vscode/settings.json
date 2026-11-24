@@ -75,8 +75,6 @@
   },
   "evenBetterToml.schema.links": true,
   "files.associations": {
-    ".style.yapf": "ini",
-    ".terraformrc": "hcl",
     "*.chatmode.md": "markdown",
     "*.hcl": "terraform",
     "*.ini": "ini",
@@ -88,9 +86,11 @@
     "*.tf": "terraform",
     "*.tofu": "opentofu",
     "*.toml": "toml",
+    ".style.yapf": "ini",
+    ".terraformrc": "hcl",
     "Brewfile*": "ruby",
-    "config": "ini",
-    "Dockerfile*": "dockerfile"
+    "Dockerfile*": "dockerfile",
+    "config": "ini"
   },
   "files.eol": "\n",
   "files.insertFinalNewline": true,
@@ -284,6 +284,12 @@
         "prettier.config.js"
       ],
       "url": "https://www.schemastore.org/prettierrc"
+    },
+    {
+      "fileMatch": [
+        ".pinact.yaml"
+      ],
+      "url": "https://raw.githubusercontent.com/suzuki-shunsuke/pinact/refs/heads/main/json-schema/pinact.json"
     }
   ],
   "kiroAgent.agentAutonomy": "Autopilot",
@@ -327,9 +333,9 @@
   "kiroAgent.usageSummary": true,
   "makefile.configureOnOpen": false,
   "markdown-table-formatter.markdownGrammarScopes": [
-    "markdown",
     "gohtml",
-    "gotmpl"
+    "gotmpl",
+    "markdown"
   ],
   "markdown-table-formatter.removeColonsIfSameAsDefault": true,
   "markdown.extension.list.indentationSize": "inherit",
@@ -368,16 +374,14 @@
   "testExplorer.useNativeTesting": true,
   "todo-tree.general.tags": [
     "BUG",
-    "HACK",
     "FIXME",
+    "HACK",
     "TODO",
     "XXX",
     "[ ]",
     "[x]"
   ],
   "workbench.editorAssociations": {
-    "{git,gitlens,conflictResolution,vscode-local-history}:/**/*.{asl.json,asl.yaml,asl.yml}": "default",
-    "{git,gitlens,conflictResolution,vscode-local-history}:/**/*.tc.json": "default",
     "*.copilotmd": "vscode.markdown.preview.editor",
     "*.csv": "duckdb.dataFileViewer",
     "*.ipynb": "jupyter-notebook",
@@ -385,7 +389,9 @@
     "*.svg": "default",
     "*.tsv": "duckdb.dataFileViewer",
     "*.xlsx": "duckdb.dataFileViewer",
-    "git-rebase-todo": "default"
+    "git-rebase-todo": "default",
+    "{git,gitlens,conflictResolution,vscode-local-history}:/**/*.tc.json": "default",
+    "{git,gitlens,conflictResolution,vscode-local-history}:/**/*.{asl.json,asl.yaml,asl.yml}": "default"
   },
   "yaml.schemas": {
     "https://goreleaser.com/static/schema-pro.json": ".goreleaser.yml"

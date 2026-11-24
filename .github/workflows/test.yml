@@ -345,7 +345,7 @@ jobs:
           GOEXPERIMENT=jsonv2 go test -count=1 -parallel="$(nproc)" -timeout 30s -v ./corefunc/...
 
   acc_terraform:
-    timeout-minutes: 10
+    timeout-minutes: 31
     runs-on: ubuntu-latest
     name: Acceptance (Terraform ${{ matrix.terraform_version }})
     permissions:
@@ -538,7 +538,7 @@ jobs:
             -run=TestAcc -count=1 -parallel="$(nproc)" -timeout 30m -v ./corefuncprovider/...
 
   acc_opentofu:
-    timeout-minutes: 10
+    timeout-minutes: 31
     runs-on: ubuntu-latest
     name: Acceptance (OpenTofu ${{ matrix.opentofu_version }})
     permissions:
