@@ -6,10 +6,12 @@
 # TAPS
 
 # @config-manager:start taps
+tap "ewhauser/tap", trusted: true
 tap "go-task/tap", trusted: true
 tap "okooo5km/tap", trusted: true
 tap "oven-sh/bun", trusted: true
 tap "trufflesecurity/trufflehog", trusted: true
+tap "updatecli/updatecli", trusted: true
 tap "vet-run/vet", trusted: true
 # @config-manager:end taps
 
@@ -17,9 +19,6 @@ tap "vet-run/vet", trusted: true
 # FORMULAE
 
 # @config-manager:start brew
-# https://aube.en.dev
-brew "aube"
-
 # https://github.com/sharkdp/bat
 brew "bat"
 
@@ -110,6 +109,9 @@ brew "trivy"
 # https://github.com/trufflesecurity/trufflehog
 brew "trufflesecurity/trufflehog/trufflehog"
 
+# https://github.com/updatecli/updatecli
+brew "updatecli/updatecli/updatecli"
+
 # https://github.com/vet-run/vet
 brew "vet-run/vet/vet-run"
 
@@ -138,5 +140,6 @@ go "github.com/pelletier/go-toml/v2/cmd/jsontoml"
 go "github.com/pelletier/go-toml/v2/cmd/tomljson"
 go "github.com/pelletier/go-toml/v2/cmd/tomll"
 go "github.com/psampaz/gothanks"
+go "github.com/suzuki-shunsuke/ghatm/cmd/ghatm"
 go "github.com/tomwright/dasel/v3/cmd/dasel"
 # @config-manager:end go

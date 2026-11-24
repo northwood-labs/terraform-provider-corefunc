@@ -5,7 +5,7 @@
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
 //
-//     http://www.apache.org/licenses/LICENSE-2.0
+//     https://www.apache.org/licenses/LICENSE-2.0
 //
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
@@ -76,7 +76,7 @@ func main() {
 	fmt.Println("")
 
 	if !*functionOpt {
-		// ../bats
+		// ../bats.
 		writeFileFromTemplate(
 			varMap,
 			getAbs("bats/test.tmpl"),
@@ -84,14 +84,14 @@ func main() {
 		)
 	}
 
-	// ../testfixtures
+	// ../testfixtures.
 	writeFileFromTemplate(
 		varMap,
 		getAbs("testfixtures.gotmpl"),
 		getAbs("../testfixtures/"+varMap["SnakeStrip"]+".go"),
 	)
 
-	// ../corefuncprovider
+	// ../corefuncprovider.
 	cfpPath := "../corefuncprovider/" + varMap["SnakeStrip"]
 	if !*functionOpt {
 		writeFileFromTemplate(
@@ -127,7 +127,7 @@ func main() {
 		getAbs(cfpPath+"_function_fixture.tftpl"),
 	)
 
-	// ../templates
+	// ../templates.
 	edsPath := "../examples/data-sources/" + varMap["Snake"]
 
 	if !*functionOpt {
@@ -149,7 +149,7 @@ func main() {
 		getAbs("../templates/functions/"+varMap["SnakeStrip"]+".md.tmpl"),
 	)
 
-	// ../examples
+	// ../examples.
 	efPath := "../examples/functions/" + varMap["Snake"]
 
 	err = os.MkdirAll(getAbs(efPath), dirPerms)
