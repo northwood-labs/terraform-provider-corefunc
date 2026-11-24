@@ -5,7 +5,7 @@
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
 //
-//     http://www.apache.org/licenses/LICENSE-2.0
+//     https://www.apache.org/licenses/LICENSE-2.0
 //
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
@@ -64,7 +64,7 @@ func TestFunctions(t *testing.T) { // lint:allow_complexity
 
 		setAndPrint(t, binary)
 
-		// Apply
+		// Apply.
 		test_structure.RunTestStage(t, "apply", func() {
 			message("Applying Terraform configuration...")
 
@@ -81,13 +81,13 @@ func TestFunctions(t *testing.T) { // lint:allow_complexity
 			terraform.InitAndApplyContext(t, t.Context(), terraformOptions)
 		})
 
-		// String formatting
+		// String formatting.
 		test_structure.RunTestStage(t, "strings", func() {
 			message("Testing string functions...")
 
 			terraformOptions := test_structure.LoadTerraformOptions(t, tmpDir)
 
-			// Run `terraform output` to get the value of an output variable
+			// Run `terraform output` to get the value of an output variable.
 			assert.Equal(
 				t,
 				terraform.OutputContext(t, t.Context(), terraformOptions, "str_camel_fn"),
@@ -182,13 +182,13 @@ func TestFunctions(t *testing.T) { // lint:allow_complexity
 			)
 		})
 
-		// Format shifting
+		// Format shifting.
 		test_structure.RunTestStage(t, "formats", func() {
 			message("Testing format shifting functions...")
 
 			terraformOptions := test_structure.LoadTerraformOptions(t, tmpDir)
 
-			// Format shifting
+			// Format shifting.
 			var (
 				asJSON string
 				asTOML string
@@ -204,10 +204,10 @@ func TestFunctions(t *testing.T) { // lint:allow_complexity
 				t.Fatal(err)
 			}
 
-			assert.Equal(
+			assert.JSONEq(
 				t,
 				terraform.OutputContext(t, t.Context(), terraformOptions, "toml_as_json"),
-				strings.TrimSpace(asJSON),
+				asJSON,
 			)
 			assert.Equal(
 				t,
@@ -216,7 +216,7 @@ func TestFunctions(t *testing.T) { // lint:allow_complexity
 			)
 		})
 
-		// Ported OpenTofu functions
+		// Ported OpenTofu functions.
 		test_structure.RunTestStage(t, "ported", func() {
 			message("Testing ported OpenTofu functions...")
 
@@ -251,57 +251,56 @@ func TestFunctions(t *testing.T) { // lint:allow_complexity
 			assert.Equal(t, terraform.OutputContext(t, t.Context(), terraformOptions, "str_base64_gunzip_fn"), unzipped)
 			assert.Equal(t, terraform.OutputContext(t, t.Context(), terraformOptions, "url_decode_fn"), decodedURL)
 
-			// runtime
+			// runtime.
 			assert.Equal(
 				t,
-				terraform.OutputContext(t, t.Context(), terraformOptions, "runtime_cpuarch_fn"),
-				runtime.GOARCH,
+				runtime.GOARCH, terraform.OutputContext(t, t.Context(), terraformOptions, "runtime_cpuarch_fn"),
 			)
 			assert.Equal(
 				t,
 				terraform.OutputContext(t, t.Context(), terraformOptions, "runtime_numcpus_fn"),
 				strconv.Itoa(runtime.NumCPU()),
 			)
-			assert.Equal(t, terraform.OutputContext(t, t.Context(), terraformOptions, "runtime_os_fn"), runtime.GOOS)
+			assert.Equal(t, runtime.GOOS, terraform.OutputContext(t, t.Context(), terraformOptions, "runtime_os_fn"))
 
-			// url_parse
+			// url_parse.
 			urlParse := terraform.OutputMapContext(t, t.Context(), terraformOptions, "url_parse_fn")
 			assert.Equal(t, urlParse["decoded_port"], strconv.Itoa(80))
-			assert.Equal(t, urlParse["fragment"], "bar")
-			assert.Equal(t, urlParse["hash"], "#bar")
+			assert.Equal(t, "bar", urlParse["fragment"])
+			assert.Equal(t, "#bar", urlParse["hash"])
 			assert.Equal(t, urlParse["host"], exampleCom)
 			assert.Equal(t, urlParse["hostname"], exampleCom)
 			assert.Equal(t, urlParse["normalized"], exampleQueryFrag)
 			assert.Equal(t, urlParse["normalized_nofrag"], exampleQuery)
-			assert.Equal(t, urlParse["password"], "p")
-			assert.Equal(t, urlParse["path"], "/foo")
-			assert.Equal(t, urlParse["port"], "")
-			assert.Equal(t, urlParse["protocol"], "http:")
-			assert.Equal(t, urlParse["query"], "q=1")
-			assert.Equal(t, urlParse["scheme"], "http")
-			assert.Equal(t, urlParse["search"], "?q=1")
-			assert.Equal(t, urlParse["username"], "u")
+			assert.Equal(t, "p", urlParse["password"])
+			assert.Equal(t, "/foo", urlParse["path"])
+			assert.Empty(t, urlParse["port"])
+			assert.Equal(t, "http:", urlParse["protocol"])
+			assert.Equal(t, "q=1", urlParse["query"])
+			assert.Equal(t, "http", urlParse["scheme"])
+			assert.Equal(t, "?q=1", urlParse["search"])
+			assert.Equal(t, "u", urlParse["username"])
 
-			// url_parse_gsb
+			// url_parse_gsb.
 			urlParseGSB := terraform.OutputMapContext(t, t.Context(), terraformOptions, "url_parse_gsb_fn")
 			assert.Equal(t, urlParseGSB["decoded_port"], strconv.Itoa(80))
-			assert.Equal(t, urlParseGSB["fragment"], "")
-			assert.Equal(t, urlParseGSB["hash"], "")
+			assert.Empty(t, urlParseGSB["fragment"])
+			assert.Empty(t, urlParseGSB["hash"])
 			assert.Equal(t, urlParseGSB["host"], exampleCom)
 			assert.Equal(t, urlParseGSB["hostname"], exampleCom)
 			assert.Equal(t, urlParseGSB["normalized"], exampleQuery)
 			assert.Equal(t, urlParseGSB["normalized_nofrag"], exampleQuery)
-			assert.Equal(t, urlParseGSB["password"], "p")
-			assert.Equal(t, urlParseGSB["path"], "/foo")
-			assert.Equal(t, urlParseGSB["port"], "")
-			assert.Equal(t, urlParseGSB["protocol"], "http:")
-			assert.Equal(t, urlParseGSB["query"], "q=1")
-			assert.Equal(t, urlParseGSB["scheme"], "http")
-			assert.Equal(t, urlParseGSB["search"], "?q=1")
-			assert.Equal(t, urlParseGSB["username"], "u")
+			assert.Equal(t, "p", urlParseGSB["password"])
+			assert.Equal(t, "/foo", urlParseGSB["path"])
+			assert.Empty(t, urlParseGSB["port"])
+			assert.Equal(t, "http:", urlParseGSB["protocol"])
+			assert.Equal(t, "q=1", urlParseGSB["query"])
+			assert.Equal(t, "http", urlParseGSB["scheme"])
+			assert.Equal(t, "?q=1", urlParseGSB["search"])
+			assert.Equal(t, "u", urlParseGSB["username"])
 		})
 
-		// Home directory
+		// Home directory.
 		test_structure.RunTestStage(t, "homedir", func() {
 			message("Testing home directory functions...")
 
@@ -327,7 +326,7 @@ func TestFunctions(t *testing.T) { // lint:allow_complexity
 			assert.Equal(t, terraform.OutputContext(t, t.Context(), terraformOptions, "homedir_expand_fn"), homedirPath)
 		})
 
-		// Time
+		// Time.
 		test_structure.RunTestStage(t, "time", func() {
 			message("Testing time functions...")
 
@@ -400,7 +399,7 @@ func TestFunctions(t *testing.T) { // lint:allow_complexity
 			)
 		})
 
-		// Hashing
+		// Hashing.
 		test_structure.RunTestStage(t, "hashing", func() {
 			message("Testing hashing functions...")
 
@@ -487,7 +486,7 @@ func TestFunctions(t *testing.T) { // lint:allow_complexity
 				corefunc.Base64HashSHA3x512("hello world"),
 			)
 
-			// Hashes with salts (Argon2id)
+			// Hashes with salts (Argon2id).
 			hash, err := corefunc.HashArgon2id("hello world", []byte("somesaltvalue"))
 			if err != nil {
 				t.Fatal(err)
@@ -502,7 +501,7 @@ func TestFunctions(t *testing.T) { // lint:allow_complexity
 
 			assert.Equal(t, terraform.OutputContext(t, t.Context(), terraformOptions, "hash_argon2id_base64_fn"), hash)
 
-			// Hashes with salts (Scrypt)
+			// Hashes with salts (Scrypt).
 			hash, err = corefunc.HashScrypt("hello world", []byte("somesaltvalue"))
 			if err != nil {
 				t.Fatal(err)
@@ -517,7 +516,7 @@ func TestFunctions(t *testing.T) { // lint:allow_complexity
 
 			assert.Equal(t, terraform.OutputContext(t, t.Context(), terraformOptions, "hash_scrypt_base64_fn"), hash)
 
-			// Hashes with salts (HMACSHA256)
+			// Hashes with salts (HMACSHA256).
 			assert.Equal(
 				t,
 				terraform.OutputContext(t, t.Context(), terraformOptions, "hash_hmac_sha256_fn"),
@@ -530,7 +529,7 @@ func TestFunctions(t *testing.T) { // lint:allow_complexity
 			)
 		})
 
-		// Destroy
+		// Destroy.
 		test_structure.RunTestStage(t, "destroy", func() {
 			message("Destroying resources...")
 
