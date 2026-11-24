@@ -1,27 +1,43 @@
 ---
-name: PR Dependency Review
-on: [pull_request]
+# Dependency Review Action
+#
+# This Action will scan dependency manifest files that change as part of a Pull
+# Request, surfacing known-vulnerable versions of the packages declared or
+# updated in the PR. Once installed, if the workflow run is marked as required,
+# PRs introducing known-vulnerable packages will be blocked from merging.
+#
+# Source repository: https://github.com/actions/dependency-review-action
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+# @config-manager:start workflow-name
+name: "Dependency Review"
+# @config-manager:end workflow-name
 
+# @config-manager:start workflow-on
+on:
+  pull_request:
+# @config-manager:end workflow-on
+
+# @config-manager:start workflow-permissions
 permissions:
   contents: read
+# @config-manager:end workflow-permissions
 
 jobs:
   dependency-review:
     runs-on: ubuntu-latest
-    name: Scan for issues
-    permissions:
-      pull-requests: write
+    timeout-minutes: 10
     steps:
+      # @config-manager:start harden-runner
       - name: Harden Runner
-        uses: step-security/harden-runner@351661ca32ac09a36dc5ee2d536e3128f2a3c8ed # v2.22.0
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        # @config-manager:end harden-runner
+        # @config-manager:start step-security-hosts
         with:
           disable-sudo: true
           egress-policy: block
           allowed-endpoints: >
+            _grpc_config.api.deps.dev:443
+            _grpclb._tcp.api.deps.dev:443
             100.20.106.61:443
             100.23.207.142:443
             100.23.248.170:443
@@ -59,6 +75,7 @@ jobs:
             54.203.187.250:443
             54.213.222.183:443
             api.cloudflare.com:443
+            api.datadoghq.com:443
             api.deps.dev:443
             api.github.com:443
             api.gumroad.com:443
@@ -67,8 +84,11 @@ jobs:
             api.ote-godaddy.com:443
             api.scorecard.dev:443
             api.securityscorecards.dev:443
+            api.stripe.com:443
+            app-updates.agilebits.com:443
             auth.docker.io:443
             bestpractices.coreinfrastructure.org:443
+            cache.agilebits.com:443
             cdn.fwupd.org:443
             checkpoint-api.hashicorp.com:443
             data.iana.org:443
@@ -79,6 +99,7 @@ jobs:
             example.com:443
             example.com:5430
             example.com:5432
+            f.1passwordusercontent.com:443
             files.pythonhosted.org:443
             fulcio.sigstore.dev:443
             get.opentofu.org:443
@@ -99,17 +120,22 @@ jobs:
             hosted-compute-watchdog-prod-eus-02.githubapp.com:443
             hosted-compute-watchdog-prod-iad-01.githubapp.com:443
             hosted-compute-watchdog-prod-iad-02.githubapp.com:443
+            hub.docker.com:443
             index.crates.io:443
             index.docker.io:443
+            internal-api.service.iad.github.net:443
+            keychecker.trufflesecurity.com:443
             lfs.github.com:443
             nodejs.org:443
             oauth2.sigstore.dev:443
             objects.githubusercontent.com:443
             oss-fuzz-build-logs.storage.googleapis.com:443
             osv-vulnerabilities.storage.googleapis.com:443
+            parman.1password.com:443
             pkg-containers.githubusercontent.com:443
             production.cloudflare.docker.com:443
             proxy.golang.org:443
+            pypi.org:443
             raw.githubusercontent.com:443
             registry-1.docker.io:443
             registry.npmjs.org:443
@@ -120,6 +146,7 @@ jobs:
             releases.astral.sh:443
             releases.hashicorp.com:443
             sigstore-tuf-root.storage.googleapis.com:443
+            slack.com:443
             snyk.io:443
             static.crates.io:443
             storage.googleapis.com:443
@@ -134,15 +161,22 @@ jobs:
             winatp-gw-cus.microsoft.com:443
             www.bestpractices.dev:443
             x.cp.wd.microsoft.com:443
+      # @config-manager:end step-security-hosts
 
-      - name: Checkout Repository
+      # @config-manager:start workflow-clone
+      - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # @config-manager:end workflow-clone
 
-      - name: Dependency Review
-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+      # @config-manager:start workflow-dependency-review
+      - name: "Dependency Review"
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: low
           license-check: true
           vulnerability-check: true
           comment-summary-in-pr: on-failure
           allow-licenses: Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MPL-2.0, MIT
+    # @config-manager:end workflow-dependency-review

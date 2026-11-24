@@ -7,44 +7,43 @@
 name: Generate CHANGELOG on push
 # @config-manager:end workflow-name
 
+# @config-manager:start workflow-on
 on:
-  # @config-manager:start workflow-on
   workflow_dispatch:
   push:
     branches:
       - main
-      # @config-manager:end workflow-on
+# @config-manager:end workflow-on
 
+# @config-manager:start workflow-concurrency
 concurrency:
-  # @config-manager:start workflow-concurrency
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
-  # @config-manager:end workflow-concurrency
-
-# Declare default permissions as read only.
-# @config-manager:start workflow-permissions
-permissions: read-all
-# @config-manager:end workflow-permissions
+# @config-manager:end workflow-concurrency
 
 jobs:
   update_on_push_job:
     # @config-manager:start update-on-push-job
     runs-on: ubuntu-latest
     name: Generate CHANGELOG on push
-    timeout-minutes: 2
-    permissions:
-      contents: write
+    timeout-minutes: 10
     # @config-manager:end update-on-push-job
+    permissions:
+      # @config-manager:start workflow-permissions-job
+      contents: write
+      # @config-manager:end workflow-permissions-job
     steps:
       # @config-manager:start harden-runner
       - name: Harden Runner
-        uses: step-security/harden-runner@351661ca32ac09a36dc5ee2d536e3128f2a3c8ed # v2.22.0
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         # @config-manager:end harden-runner
         # @config-manager:start step-security-hosts
         with:
           disable-sudo: true
           egress-policy: block
           allowed-endpoints: >
+            _grpc_config.api.deps.dev:443
+            _grpclb._tcp.api.deps.dev:443
             100.20.106.61:443
             100.23.207.142:443
             100.23.248.170:443
@@ -82,6 +81,7 @@ jobs:
             54.203.187.250:443
             54.213.222.183:443
             api.cloudflare.com:443
+            api.datadoghq.com:443
             api.deps.dev:443
             api.github.com:443
             api.gumroad.com:443
@@ -91,8 +91,10 @@ jobs:
             api.scorecard.dev:443
             api.securityscorecards.dev:443
             api.stripe.com:443
+            app-updates.agilebits.com:443
             auth.docker.io:443
             bestpractices.coreinfrastructure.org:443
+            cache.agilebits.com:443
             cdn.fwupd.org:443
             checkpoint-api.hashicorp.com:443
             data.iana.org:443
@@ -103,6 +105,7 @@ jobs:
             example.com:443
             example.com:5430
             example.com:5432
+            f.1passwordusercontent.com:443
             files.pythonhosted.org:443
             fulcio.sigstore.dev:443
             get.opentofu.org:443
@@ -123,8 +126,10 @@ jobs:
             hosted-compute-watchdog-prod-eus-02.githubapp.com:443
             hosted-compute-watchdog-prod-iad-01.githubapp.com:443
             hosted-compute-watchdog-prod-iad-02.githubapp.com:443
+            hub.docker.com:443
             index.crates.io:443
             index.docker.io:443
+            internal-api.service.iad.github.net:443
             keychecker.trufflesecurity.com:443
             lfs.github.com:443
             nodejs.org:443
@@ -132,6 +137,7 @@ jobs:
             objects.githubusercontent.com:443
             oss-fuzz-build-logs.storage.googleapis.com:443
             osv-vulnerabilities.storage.googleapis.com:443
+            parman.1password.com:443
             pkg-containers.githubusercontent.com:443
             production.cloudflare.docker.com:443
             proxy.golang.org:443
@@ -163,26 +169,62 @@ jobs:
             x.cp.wd.microsoft.com:443
       # @config-manager:end step-security-hosts
 
-      # @config-manager:start workflow-run-steps
+      # @config-manager:start workflow-install-node
       - name: Install Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "26"
           token: ${{ secrets.GITHUB_TOKEN }}
+      # @config-manager:end workflow-install-node
 
-      - name: Checkout Source
+      # @config-manager:start workflow-clone
+      - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+      # @config-manager:end workflow-clone
+      # @config-manager:start github-app-token
+      - name: Fetch temporary app token for job
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: gh_token
+        # @config-manager:end github-app-token
+        with:
+          client-id: ${{ vars.CHANGELOG_CLIENT_ID }}
+          private-key: ${{ secrets.CHANGELOG_PRIVATE_KEY }}
+          owner: northwood-labs
+          repositories: |
+            tomlrt-cli
+          permission-contents: write
 
-      - name: Configure Git to use HTTPS with the PAT
+      # @config-manager:start github-app-userid
+      - name: Get GitHub App User ID
+        id: get-user-id
+        env:
+          GH_TOKEN: ${{ steps.gh_token.outputs.token }}
+          STEPS_GH_TOKEN_OUTPUTS_APP_SLUG: ${{ steps.gh_token.outputs.app-slug }}
         run: |
-          git config --global url."https://${{ secrets.GH_PUBLIC_TOKEN }}@github.com/".insteadOf "https://github.com/"
-          git config --global url."https://${{ secrets.GH_PUBLIC_TOKEN }}@github.com".insteadOf "ssh://git@github.com"
-          git config --global advice.detachedHead false
+          USER_ID=$(gh api "/users/${STEPS_GH_TOKEN_OUTPUTS_APP_SLUG}[bot]" --jq .id)
+          echo "user-id=${USER_ID}" >> "$GITHUB_OUTPUT"
+      # @config-manager:end github-app-userid
 
+      # @config-manager:start github-app-git-config
+      - name: Set Git config
+        env:
+          GH_TOKEN: ${{ steps.gh_token.outputs.token }}
+          STEPS_GH_TOKEN_OUTPUTS_APP_SLUG: ${{ steps.gh_token.outputs.app-slug }}
+          STEPS_GET_USER_ID_OUTPUTS_USER_ID: ${{ steps.get-user-id.outputs.user-id }}
+        run: |
+          git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "https://github.com/"
+          git config --global advice.detachedHead false
+          git config --global user.name "${STEPS_GH_TOKEN_OUTPUTS_APP_SLUG}[bot]"
+          git config --global user.email "${STEPS_GET_USER_ID_OUTPUTS_USER_ID}+${STEPS_GH_TOKEN_OUTPUTS_APP_SLUG}[bot]@users.noreply.github.com"
+          gh auth setup-git
+      # @config-manager:end github-app-git-config
+
+      # @config-manager:start workflow-gen-changelog
       - name: Generate Changelog
+        uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
         uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
         with:
           config: cliff.toml
@@ -190,16 +232,22 @@ jobs:
         env:
           OUTPUT: CHANGELOG.md
           GITHUB_REPO: ${{ github.repository }}
+      # @config-manager:end workflow-gen-changelog
 
+      # @config-manager:start workflow-cleanup
       - name: Remove git-cliff artifacts
         run: |
           rm -Rf git-cliff*
+      # @config-manager:end workflow-cleanup
 
+      # @config-manager:start workflow-contributors
       - name: Generate artifacts
         run: |
           # Generate list of authors
           ./scripts/generate-contributors.sh
+      # @config-manager:end workflow-contributors
 
+      # @config-manager:start workflow-commit
       - name: Git commit if changed
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -210,10 +258,9 @@ jobs:
           set +e
 
           git add .
-          git status | grep modified
-          if [ $? -eq 0 ]; then
+          if [[ "$(git status)" -eq 0 ]]; then
             git commit -a -m "automation: Updated AUTHORS and CHANGELOG on $(date)."
             git pull --rebase --autostash
-            git push https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git main
+            git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" main
           fi
-    # @config-manager:end workflow-run-steps
+    # @config-manager:end workflow-commit

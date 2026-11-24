@@ -1,0 +1,9 @@
+This project is a Terraform Provider, built with the Terraform Plugin Framework. I want to try adding property tests for one piece of functionality. This will be the string padding functionality.
+
+Each piece of functionality is implemented/exposed in 3 different ways.
+
+1. As a standard Go function (implemented in #[[file:/Library/WebServer/Documents/northwood-labs/terraform-provider-corefunc/corefunc/str_pad.go]], tested in #[[file:/Library/WebServer/Documents/northwood-labs/terraform-provider-corefunc/corefunc/str_pad_test.go]], with test fixture data in #[[file:/Library/WebServer/Documents/northwood-labs/terraform-provider-corefunc/testfixtures/str_pad.go]]).
+2. As a Terraform Data Source (implemented in #[[file:/Library/WebServer/Documents/northwood-labs/terraform-provider-corefunc/corefuncprovider/str_leftpad_data_source.go]], tested in #[[file:/Library/WebServer/Documents/northwood-labs/terraform-provider-corefunc/corefuncprovider/str_leftpad_data_source_test.go]], with test fixture data in #[[file:/Library/WebServer/Documents/northwood-labs/terraform-provider-corefunc/corefuncprovider/str_leftpad_data_source_fixture.tftpl]]).
+3. As a Terraform Provider Function (implemented in #[[file:/Library/WebServer/Documents/northwood-labs/terraform-provider-corefunc/corefuncprovider/str_leftpad_function.go]], tested in #[[file:/Library/WebServer/Documents/northwood-labs/terraform-provider-corefunc/corefuncprovider/str_leftpad_function_test.go]], with test fixture data in #[[file:/Library/WebServer/Documents/northwood-labs/terraform-provider-corefunc/corefuncprovider/str_leftpad_function_fixture.tftpl]]).
+
+I want to add property testing for this functionality using the https://github.com/flyingmutant/rapid library. It can be imported as "pgregory.net/rapid", and docs can be found at https://pkg.go.dev/pgregory.net/rapid.

@@ -3,45 +3,63 @@
 # by a third-party and are governed by separate terms of service, privacy
 # policy, and support documentation.
 
-name: Supply-Chain Security
+# @config-manager:start workflow-name
+name: Security scorecard
+# @config-manager:end workflow-name
+
+# @config-manager:start workflow-on
 on:
+  push:
+    branches: [main]
   # For Branch-Protection check. Only the default branch is supported. See
   # https://github.com/ossf/scorecard/blob/main/docs/checks.md#branch-protection
   branch_protection_rule:
   # To guarantee Maintained check is occasionally updated. See
   # https://github.com/ossf/scorecard/blob/main/docs/checks.md#maintained
   schedule:
+    # https://crontab.guru/#40_8_*_*_1
     - cron: 40 8 * * 5
-  push:
-    branches: [main]
+      # @config-manager:end workflow-on
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
+# @config-manager:start workflow-permissions
 # Declare default permissions as read only.
 permissions: read-all
+# @config-manager:end workflow-permissions
+
+# @config-manager:start workflow-concurrency
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+# @config-manager:end workflow-concurrency
 
 jobs:
   analysis:
     name: Perform analysis
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
+      # @config-manager:start workflow-permissions-job
       # Needed to upload the results to code-scanning dashboard.
       security-events: write
       # Needed to publish results and get a badge (see publish_results below).
       id-token: write
+      # @config-manager:end workflow-permissions-job
       # Uncomment the permissions below if installing in a private repository.
       # contents: read
       # actions: read
 
     steps:
+      # @config-manager:start harden-runner
       - name: Harden Runner
-        uses: step-security/harden-runner@351661ca32ac09a36dc5ee2d536e3128f2a3c8ed # v2.22.0
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        # @config-manager:end harden-runner
+        # @config-manager:start step-security-hosts
         with:
           disable-sudo: true
           egress-policy: block
           allowed-endpoints: >
+            _grpc_config.api.deps.dev:443
+            _grpclb._tcp.api.deps.dev:443
             100.20.106.61:443
             100.23.207.142:443
             100.23.248.170:443
@@ -79,6 +97,7 @@ jobs:
             54.203.187.250:443
             54.213.222.183:443
             api.cloudflare.com:443
+            api.datadoghq.com:443
             api.deps.dev:443
             api.github.com:443
             api.gumroad.com:443
@@ -87,8 +106,11 @@ jobs:
             api.ote-godaddy.com:443
             api.scorecard.dev:443
             api.securityscorecards.dev:443
+            api.stripe.com:443
+            app-updates.agilebits.com:443
             auth.docker.io:443
             bestpractices.coreinfrastructure.org:443
+            cache.agilebits.com:443
             cdn.fwupd.org:443
             checkpoint-api.hashicorp.com:443
             data.iana.org:443
@@ -99,6 +121,7 @@ jobs:
             example.com:443
             example.com:5430
             example.com:5432
+            f.1passwordusercontent.com:443
             files.pythonhosted.org:443
             fulcio.sigstore.dev:443
             get.opentofu.org:443
@@ -119,17 +142,22 @@ jobs:
             hosted-compute-watchdog-prod-eus-02.githubapp.com:443
             hosted-compute-watchdog-prod-iad-01.githubapp.com:443
             hosted-compute-watchdog-prod-iad-02.githubapp.com:443
+            hub.docker.com:443
             index.crates.io:443
             index.docker.io:443
+            internal-api.service.iad.github.net:443
+            keychecker.trufflesecurity.com:443
             lfs.github.com:443
             nodejs.org:443
             oauth2.sigstore.dev:443
             objects.githubusercontent.com:443
             oss-fuzz-build-logs.storage.googleapis.com:443
             osv-vulnerabilities.storage.googleapis.com:443
+            parman.1password.com:443
             pkg-containers.githubusercontent.com:443
             production.cloudflare.docker.com:443
             proxy.golang.org:443
+            pypi.org:443
             raw.githubusercontent.com:443
             registry-1.docker.io:443
             registry.npmjs.org:443
@@ -140,6 +168,7 @@ jobs:
             releases.astral.sh:443
             releases.hashicorp.com:443
             sigstore-tuf-root.storage.googleapis.com:443
+            slack.com:443
             snyk.io:443
             static.crates.io:443
             storage.googleapis.com:443
@@ -154,30 +183,36 @@ jobs:
             winatp-gw-cus.microsoft.com:443
             www.bestpractices.dev:443
             x.cp.wd.microsoft.com:443
+      # @config-manager:end step-security-hosts
 
-      - name: Checkout code
+      # @config-manager:start workflow-clone
+      - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # @config-manager:end workflow-clone
 
+      # @config-manager:start workflow-analysis
       - name: Run analysis
-        uses: ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e # v2.5.0
+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
         with:
           results_file: results.sarif
           results_format: sarif
           publish_results: true
+      # @config-manager:end workflow-analysis
 
-      # Upload the results as artifacts (optional). Commenting out will disable uploads of run results in SARIF
-      # format to the repository Actions tab.
+      # @config-manager:start workflow-upload
       - name: Upload artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: SARIF file
           path: results.sarif
-          retention-days: 5
+          retention-days: 90
+      # @config-manager:end workflow-upload
 
-      # Upload the results to GitHub's code scanning dashboard.
+      # @config-manager:start workflow-upload-codeql
       - name: Upload to code-scanning
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: results.sarif
+    # @config-manager:end workflow-upload-codeql
