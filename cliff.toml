@@ -48,6 +48,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com), adheres t
 {%- endmacro -%}
 """
 
+  # {{ commit.statistics.files_changed }} files, +{{ commit.statistics.additions }}, -{{ commit.statistics.deletions }}
+
   # remove the leading and trailing whitespace from the template
   trim = true
 
@@ -66,7 +68,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com), adheres t
     {pattern = "([^ ]+)\\.ya?ml", replace = "`$0`"},
     {pattern = "AUTHORS|CONTRIBUTORS|CONTRIBUTING|README", replace = "$0.md"},
     {pattern = "Bump ([^ ]+)", replace = "Bump `$1`"},
-    {pattern = "\\(#([0-9]+)\\)", replace = "([#${1}](@REPO/issues/${1}))"},
     {pattern = "\\.md\\.md", replace = ".md"},
     {pattern = "go\\.(mod|sum)", replace = "`$0`"},
     # @config-manager:end post-processors
@@ -80,6 +81,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com), adheres t
   # filter out the commits that are not conventional
   filter_unconventional = true
 
+  # all commits included in the changelog must be conventional
+  require_conventional = false
+
   # process each line of a commit as an individual commit
   split_commits = false
 
@@ -88,6 +92,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com), adheres t
 
   # filter out the commits that are not matched by commit parsers
   filter_commits = false
+
+  fail_on_unmatched_commit = false
 
   # regex for matching git tags
   tag_pattern = "v[0-9].*"
@@ -103,6 +109,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com), adheres t
 
   # sort the commits inside sections by oldest/newest order
   sort_commits = "oldest"
+
+  # Defines a custom commit processing pipeline.
+  processing_order = ["commit_parsers", "commit_preprocessors", "conventional_commits", "link_parsers"]
   # @config-manager:end reading-git
 
   # regex for preprocessing the commit messages
@@ -115,6 +124,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com), adheres t
   # regex for parsing and grouping commits
   commit_parsers = [
     # @config-manager:start commit-parsers
+    {body = ".*deprecated", group = ":no_entry: Deprecations"},
     {body = ".*security", group = ":closed_lock_with_key: Security"},
     {group = ":art: Styling", message = "^style"},
     {group = ":books: Documentation", message = "^docs"},
