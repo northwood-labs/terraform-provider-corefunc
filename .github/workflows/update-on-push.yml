@@ -26,7 +26,7 @@ jobs:
     # @config-manager:start update-on-push-job
     runs-on: ubuntu-latest
     name: Generate CHANGELOG on push
-    timeout-minutes: 10
+    timeout-minutes: 2
     # @config-manager:end update-on-push-job
     permissions:
       # @config-manager:start workflow-permissions-job
@@ -172,7 +172,6 @@ jobs:
       # @config-manager:start workflow-install-node
       - name: Install Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "26"
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -224,7 +223,6 @@ jobs:
 
       # @config-manager:start workflow-gen-changelog
       - name: Generate Changelog
-        uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
         uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
         with:
           config: cliff.toml

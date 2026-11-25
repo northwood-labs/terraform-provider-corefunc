@@ -354,6 +354,8 @@
   html-comments = true
   names = [
     # @config-manager:start proper-names
+    ":dependabot:",
+    "@dependabot",
     "CSS",
     "Commonmark",
     "Dependabot",
@@ -373,6 +375,7 @@
     "YAML",
     "macOS",
     # @config-manager:end proper-names
+    "/terratest/",
   ]
 
   #-------------------------------------------------------------------------------

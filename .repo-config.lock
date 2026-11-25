@@ -6,6 +6,11 @@ last_sync_time = '2026-07-16T20:17:15Z'
 source_hash = ''
 dest_hash = 'sha256:2d8125de7249675a89e108954977730cd5c7a2f52cf44f7afc861168300b44d1'
 
+[files.'.depgen.toml']
+last_sync_time = '2026-11-24T23:46:53Z'
+source_hash = ''
+dest_hash = 'sha256:5e76928b4d11ae8bd70bf438d0992346e25a36c18bed1e4ee1758dd2694e22ea'
+
 [files.'.editorconfig']
 last_sync_time = '2026-11-24T18:10:16Z'
 source_hash = ''
@@ -47,47 +52,47 @@ source_hash = ''
 dest_hash = 'sha256:8270a3751b6da3c012a2e10dba6c28bd03b49042c459729fc66bda15b4126994'
 
 [files.'.github/workflows/codeql.yml']
-last_sync_time = '2026-11-24T18:10:17Z'
+last_sync_time = '2026-11-24T22:23:11Z'
 source_hash = ''
-dest_hash = 'sha256:4e0c5775e769917586e23222766e848255e8213f0151deed80fe4861a9da4c8d'
+dest_hash = 'sha256:7a2a00d8b555aae5ac2ceb4c4beb7a58b4fd56c179bf8def50d688b4e5b5646e'
 
 [files.'.github/workflows/dependabot-auto-merge.yml']
-last_sync_time = '2026-11-24T18:10:17Z'
+last_sync_time = '2026-11-24T22:23:11Z'
 source_hash = ''
 dest_hash = 'sha256:17edbc69ef5d43f322e55e2843ab77a32355788c6938f581150c983cbc154365'
 
 [files.'.github/workflows/dependency-review.yml']
-last_sync_time = '2026-11-24T18:10:17Z'
+last_sync_time = '2026-11-24T22:23:11Z'
 source_hash = ''
-dest_hash = 'sha256:d0d80794a2717bda4df912640597318176835bd9e6b63dbac72a96760d7789b4'
+dest_hash = 'sha256:16288f8ba879ed76444637db0b2c68329212bc58f8fde98d3c7744cd8aa7b443'
 
 [files.'.github/workflows/osv-scanner.yml']
-last_sync_time = '2026-11-24T18:10:17Z'
+last_sync_time = '2026-11-24T22:23:11Z'
 source_hash = ''
-dest_hash = 'sha256:5f32137ab5812debec0bac684a235ecf09bc8e888de34f10fbc0a1de19f5fe15'
+dest_hash = 'sha256:b5319086c7a15e87726fccea69a23599cce70b36b1f525153dbef41af9f6748f'
 
 [files.'.github/workflows/scorecard.yml']
-last_sync_time = '2026-11-24T18:10:17Z'
+last_sync_time = '2026-11-24T22:23:11Z'
 source_hash = ''
-dest_hash = 'sha256:c625fd8c957737d519aa0c100a56740b4445a75f4d0239d6676788dd401b42f7'
+dest_hash = 'sha256:a3194939e31d99c582f2e10c8e2241b16e72434baa0bea547b68288df211f48b'
 
 [files.'.github/workflows/test.yml']
-last_sync_time = '2026-11-24T18:10:17Z'
+last_sync_time = '2026-11-24T22:23:11Z'
 source_hash = ''
-dest_hash = 'sha256:1830f3fa37468ff253d1edf58d7f5003410297d4649bccfbd4b9c24b1d5f757b'
+dest_hash = 'sha256:f77084e48d57bafdd48d8cc5dc29e5796129a9c15ff2578b4518dbde5508a818'
 
 [files.'.github/workflows/trufflehog.yml']
-last_sync_time = '2026-11-24T18:10:17Z'
+last_sync_time = '2026-11-24T22:23:11Z'
 source_hash = ''
-dest_hash = 'sha256:dce7382a9a512f65d0053222d19a107261864779cdcdba402a9081491bd35878'
+dest_hash = 'sha256:1a1fed82baa16fe5e318a9480c32f938a498dc8cad6743a454717230ab2935e7'
 
 [files.'.github/workflows/update-on-push.yml']
-last_sync_time = '2026-11-24T18:10:17Z'
+last_sync_time = '2026-11-24T22:23:11Z'
 source_hash = ''
 dest_hash = 'sha256:48c1172d75df4657206eb66e094b03584245580f1e7c30a0c838d5572973768f'
 
 [files.'.github/zizmor.yml']
-last_sync_time = '2026-11-24T18:10:17Z'
+last_sync_time = '2026-11-24T22:23:11Z'
 source_hash = ''
 dest_hash = 'sha256:ef4f152f90d86879292d69d38148220572ecaaf575ceb7f4d6c026503e70e534'
 
@@ -97,24 +102,69 @@ source_hash = ''
 dest_hash = 'sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
 
 [files.'.golangci.yml']
-last_sync_time = '2026-11-24T18:10:16Z'
+last_sync_time = '2026-11-24T23:43:21Z'
 source_hash = ''
-dest_hash = 'sha256:e71202aa4e82decbef3173b48d124c4aeb93a754ddc89c65d61ce7e6d7f2e7ed'
+dest_hash = 'sha256:14c753e72b592962b1ba04987511495fa08f0c85905a816be9474aa0fbf91be7'
 
 [files.'.gommit.toml']
-last_sync_time = '2026-11-24T18:10:16Z'
+last_sync_time = '2026-11-24T22:23:11Z'
 source_hash = ''
 dest_hash = 'sha256:8b99cde1f1b1b81c0e067c5d6953dd5c7e850e7978c6a3fcfc3af62574c5463e'
+
+[files.'.kiro/steering/add-code-comments.md']
+last_sync_time = '2026-11-24T23:46:53Z'
+source_hash = ''
+dest_hash = 'sha256:db185b3f78e456ea00542028c99657fa2941d418bf848afa724598925e875cea'
+
+[files.'.kiro/steering/commit-rules.md']
+last_sync_time = '2026-11-24T23:46:53Z'
+source_hash = ''
+dest_hash = 'sha256:738b1c8a081ac3e8fb25841cc420c690a78307bcab8b1d6eb30c5ff0150f1c36'
+
+[files.'.kiro/steering/comprehensive-and-quickstart.md']
+last_sync_time = '2026-11-24T23:46:53Z'
+source_hash = ''
+dest_hash = 'sha256:f1637efaeb4afa93c5e31ef36a89c9cda92405c0adff192dd582e25edaa258b0'
+
+[files.'.kiro/steering/core-premises.md']
+last_sync_time = '2026-11-24T23:46:53Z'
+source_hash = ''
+dest_hash = 'sha256:4ae37d6e194d439aa926065f86c7adaddf8b541164c4d7bc3a07b66863fc3f59'
+
+[files.'.kiro/steering/fd-instead-of-find.md']
+last_sync_time = '2026-11-24T23:46:53Z'
+source_hash = ''
+dest_hash = 'sha256:3165e45ba32ecbf7ef2e14d61d5ca9d0fdca594803a36762bbd4714c3d519e12'
+
+[files.'.kiro/steering/generate-agents-md.md']
+last_sync_time = '2026-11-24T23:46:53Z'
+source_hash = ''
+dest_hash = 'sha256:fd8dfc21179f8a200fbdec76b31a618a1dfcc56d0830d3bb64545d2939a6587a'
+
+[files.'.kiro/steering/go-cli-application.md']
+last_sync_time = '2026-11-24T23:46:53Z'
+source_hash = ''
+dest_hash = 'sha256:fb1ca2caa287d4497fec33e5abea46021e02f8fc4c522bae79777834fbb6f817'
 
 [files.'.kiro/steering/go-code-conventions.md']
 last_sync_time = '2026-11-24T18:10:16Z'
 source_hash = ''
 dest_hash = 'sha256:2317c6c84bc1f018f74d7d043f600f9a0cccef32dc85fa92177eba13fd5e502f'
 
+[files.'.kiro/steering/golangci-lint-config-update.md']
+last_sync_time = '2026-11-24T23:46:53Z'
+source_hash = ''
+dest_hash = 'sha256:2fedaf47b7b78226b6079097e88a7e69725aff77b569109c87f24ff58eb4ba9d'
+
 [files.'.kiro/steering/markdown-style.md']
 last_sync_time = '2026-07-16T20:17:15Z'
 source_hash = ''
 dest_hash = 'sha256:2237fefd77ead167299dba77b9867210ac6a99807e850102bb8e62b4a5f372cc'
+
+[files.'.kiro/steering/root-level-readme.md']
+last_sync_time = '2026-11-24T23:46:53Z'
+source_hash = ''
+dest_hash = 'sha256:278ccae950e41ea7331f948fed8f04525e38649902c9daf358829bdece521031'
 
 [files.'.kirograph/']
 last_sync_time = '2026-07-16T20:17:15Z'
@@ -131,10 +181,15 @@ last_sync_time = '2026-07-16T20:17:15Z'
 source_hash = ''
 dest_hash = 'sha256:17dbcb04d37008fd721820969ba3ef3c49705b7eefe1760dac989034c5415395'
 
-[files.'.rumdl.toml']
-last_sync_time = '2026-11-24T18:10:17Z'
+[files.'.pinact.yaml']
+last_sync_time = '2026-11-24T23:46:53Z'
 source_hash = ''
-dest_hash = 'sha256:ae72a74306f0b8a8f00ee45747961fa5da972d425f7c91d4b87d9d4b8ea22c7b'
+dest_hash = 'sha256:a9e220b092b3ff4ee76cdfa267945b1410ec51507d9ebeb8299f9a2efeb8cf4c'
+
+[files.'.rumdl.toml']
+last_sync_time = '2026-11-24T22:23:11Z'
+source_hash = ''
+dest_hash = 'sha256:24b0125a85705f03ed79a02a32cc0d84c942a77603720e55c503aa770c729e41'
 
 [files.'.shellcheckrc']
 last_sync_time = '2026-07-16T20:17:15Z'
@@ -142,12 +197,12 @@ source_hash = ''
 dest_hash = 'sha256:64f0be43f9a3a049d5e56951767113f21900269f1f4ac33a63f9d19111142352'
 
 [files.'.shuck.toml']
-last_sync_time = '2026-11-24T18:10:17Z'
+last_sync_time = '2026-11-24T22:23:11Z'
 source_hash = ''
 dest_hash = 'sha256:835ba2f43b09defb26cc31b569e87f54810411993084051fc524a7a367534e53'
 
 [files.'.taplo.toml']
-last_sync_time = '2026-11-24T18:10:17Z'
+last_sync_time = '2026-11-24T22:23:11Z'
 source_hash = ''
 dest_hash = 'sha256:4dddd90976ca596b7c5cb8a24020d0fbcd0608340670f72ecb314e1ff06c516d'
 
@@ -155,6 +210,11 @@ dest_hash = 'sha256:4dddd90976ca596b7c5cb8a24020d0fbcd0608340670f72ecb314e1ff06c
 last_sync_time = '2026-07-16T20:17:15Z'
 source_hash = ''
 dest_hash = 'sha256:918c071d276f59e46cc0d08544c3dc43f12426c192456d8bdf0ec4213629f446'
+
+[files.'.trivyignore.yaml']
+last_sync_time = '2026-11-24T23:46:53Z'
+source_hash = ''
+dest_hash = 'sha256:ad0f1a6c94a321064322cd62c813e056261c713a0a853ce4c3317931e15afd6c'
 
 [files.'.vscode/README.md']
 last_sync_time = '2026-07-16T20:17:15Z'
@@ -177,12 +237,12 @@ source_hash = ''
 dest_hash = 'sha256:d525ead29cc7ddab318b5376924a61171fa7da3cdfa7d69203dacbf297eb2976'
 
 [files.'.vscode/settings-golang.toml']
-last_sync_time = '2026-11-24T18:10:16Z'
+last_sync_time = '2026-11-24T22:23:11Z'
 source_hash = ''
 dest_hash = 'sha256:c1efc9e31bbd67ed5011a12c390ddf3fa37dc5153ac2d154bbf93df0c9e6ba0b'
 
 [files.'.vscode/settings-llm.toml']
-last_sync_time = '2026-11-24T18:10:17Z'
+last_sync_time = '2026-11-24T22:23:11Z'
 source_hash = ''
 dest_hash = 'sha256:94bbbdabe84fc9e899b566ed20dfc44f7bb1e542c8ee18a9d8879d554811140e'
 
@@ -217,22 +277,22 @@ source_hash = ''
 dest_hash = 'sha256:682525d5f96c552b6ad00496bae95e238d4f9fb0331b6f38868322def11db6b9'
 
 [files.'Taskfile.dist.yml']
-last_sync_time = '2026-11-24T18:10:17Z'
+last_sync_time = '2026-11-24T22:23:12Z'
 source_hash = ''
 dest_hash = 'sha256:ca4d3fa51727c3d64c70ddea5d72f6ebe687539a04eb5461ad53568dc9481bff'
 
 [files.'cliff.toml']
-last_sync_time = '2026-11-24T18:10:16Z'
+last_sync_time = '2026-11-24T22:23:11Z'
 source_hash = ''
 dest_hash = 'sha256:e56707ec87004233952578fafba3c9618095b9755323ec5f606a3a8d7c58f72e'
 
 [files.'ecrc.toml']
-last_sync_time = '2026-11-24T18:10:17Z'
+last_sync_time = '2026-11-24T22:23:12Z'
 source_hash = ''
 dest_hash = 'sha256:19dad5110aebe2cc83c27f0e9e5530e2fa4325ba7e363f5ed92672bc707e40f6'
 
 [files.'hk.pkl']
-last_sync_time = '2026-11-24T18:10:17Z'
+last_sync_time = '2026-11-24T22:23:11Z'
 source_hash = ''
 dest_hash = 'sha256:a4f67c8f109c4d0d0e624be09cd3b4eddfe3e8bc095bb79fc2629347f5c77284'
 
@@ -247,7 +307,7 @@ source_hash = ''
 dest_hash = 'sha256:6dde1b2be039f8f81a099414f8e03802d5c55713cabac8bddba091892a9afd46'
 
 [files.'scripts/generate-contributors.sh']
-last_sync_time = '2026-11-24T18:10:17Z'
+last_sync_time = '2026-11-24T22:23:11Z'
 source_hash = ''
 dest_hash = 'sha256:592727f74c07f3d3929c8d6e1c9768d461901b88642a6f53c21f9c72f4e1c8ee'
 

@@ -15,7 +15,7 @@ This feature adds property-based testing using the `pgregory.net/rapid` library 
 
 ## Requirements
 
-### Requirement 1: output length property
+### Requirement 1: Output length property
 
 **User Story:** As a developer, I want a property test that verifies the output length invariant of `StrLeftPad`, so that I can confirm the function always produces correctly-sized results regardless of input.
 
@@ -26,7 +26,7 @@ This feature adds property-based testing using the `pgregory.net/rapid` library 
 3. THE Property_Test_Suite SHALL generate random strings with byte-length between 0 and 1024 and PadWidth values between 0 and 2048 using Rapid generators, ensuring both conditions (input shorter than PadWidth and input at least as long as PadWidth) are tested as separate property checks.
 4. WHEN PadWidth is zero, THE Property_Test_Suite SHALL verify that the output byte-length equals the input string byte-length.
 
-### Requirement 2: content preservation property
+### Requirement 2: Content preservation property
 
 **User Story:** As a developer, I want a property test that verifies the original string is always preserved in the output, so that I can confirm padding never corrupts the input.
 
@@ -36,7 +36,7 @@ This feature adds property-based testing using the `pgregory.net/rapid` library 
 2. WHEN PadWidth exceeds the input string length, THE Property_Test_Suite SHALL verify that the first `PadWidth - len(input)` bytes of the output each equal the PadChar character.
 3. THE Property_Test_Suite SHALL generate random strings of length 0 to 1000, pad widths of 0 to 1000, and pad characters in the byte range 0x01 to 0xFF using Rapid generators.
 
-### Requirement 3: idempotence property
+### Requirement 3: Idempotence property
 
 **User Story:** As a developer, I want a property test that verifies `StrLeftPad` is idempotent when the string already meets the target width, so that I can confirm repeated application does not alter already-padded strings.
 
@@ -46,7 +46,7 @@ This feature adds property-based testing using the `pgregory.net/rapid` library 
 2. THE Property_Test_Suite SHALL verify that for any combination of str (byte length 0 to 1000), padWidth (0 to 1000), and padChar (any single byte value 0x20 to 0x7E), applying `StrLeftPad` twice with the same parameters produces the same result as applying it once (i.e., `StrLeftPad(StrLeftPad(str, w, c), w, c) == StrLeftPad(str, w, c)`), using at least 100 generated test cases.
 3. WHEN PadWidth is less than or equal to zero, THE Property_Test_Suite SHALL verify that `StrLeftPad(str, padWidth, padChar)` returns the input string unchanged regardless of the padChar value.
 
-### Requirement 4: negative and zero PadWidth property
+### Requirement 4: Negative and zero PadWidth property
 
 **User Story:** As a developer, I want a property test that verifies `StrLeftPad` handles non-positive pad widths correctly, so that I can confirm edge cases produce safe, predictable results.
 
@@ -57,7 +57,7 @@ This feature adds property-based testing using the `pgregory.net/rapid` library 
 3. THE Property_Test_Suite SHALL generate PadWidth values in the range of -1000 to 0 (inclusive), random input strings of length 0 to 200 bytes, and random single-byte pad characters using Rapid generators.
 4. THE Property_Test_Suite SHALL verify that varying PadChar does not influence the output when PadWidth is non-positive.
 
-### Requirement 5: pad character correctness property
+### Requirement 5: Pad character correctness property
 
 **User Story:** As a developer, I want a property test that verifies only the specified pad character appears in the padding portion, so that I can confirm no unintended characters are introduced.
 
@@ -68,7 +68,7 @@ This feature adds property-based testing using the `pgregory.net/rapid` library 
 3. THE Property_Test_Suite SHALL generate random PadChar values across the full single-byte range (0x00–0xFF) using Rapid generators.
 4. WHEN PadWidth does not exceed the input string length, THE Property_Test_Suite SHALL verify that the output contains no padding prefix (output equals the input string unchanged).
 
-### Requirement 6: metamorphic relationship property
+### Requirement 6: Metamorphic relationship property
 
 **User Story:** As a developer, I want a property test that verifies known metamorphic relationships of `StrLeftPad`, so that I can confirm consistent behavior across related inputs.
 
@@ -80,7 +80,7 @@ This feature adds property-based testing using the `pgregory.net/rapid` library 
 4. THE Property_Test_Suite SHALL execute a minimum of 1000 generated input combinations per property to provide sufficient coverage of the input domain.
 5. WHEN PadWidth exceeds `len(str)`, THE Property_Test_Suite SHALL verify that the output does NOT equal the input string (confirming that padding actually occurs), for strings of byte-length 1 to 200 and PadWidth from `len(str)+1` to 300.
 
-### Requirement 7: test integration
+### Requirement 7: Test integration
 
 **User Story:** As a developer, I want the property-based tests to integrate with the existing test infrastructure, so that I can run them alongside existing tests using standard Go tooling.
 

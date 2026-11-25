@@ -24,10 +24,10 @@ import (
 	"testing"
 
 	"github.com/charmbracelet/lipgloss"
+	"github.com/go-openapi/testify/v2/assert"
 	"github.com/gruntwork-io/terratest/modules/terraform"
 	test_structure "github.com/gruntwork-io/terratest/modules/test-structure"
 	"github.com/hairyhenderson/go-which"
-	"github.com/stretchr/testify/assert"
 
 	"github.com/northwood-labs/terraform-provider-corefunc/v2/corefunc"
 	"github.com/northwood-labs/terraform-provider-corefunc/v2/corefunc/types"

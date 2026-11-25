@@ -1,5 +1,4 @@
-// Copyright 2024-2026, Northwood Labs, LLC <license@northwood-labs.com>
-// Copyright 2023-2025, Ryan Parman <rparman@northwood-labs.com>
+// Copyright ((20\d\d\-2026)|(2026)), Northwood Labs, LLC <license@northwood-labs.com>
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -21,7 +20,7 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/stretchr/testify/assert"
+	"github.com/go-openapi/testify/v2/assert"
 
 	"github.com/northwood-labs/terraform-provider-corefunc/v2/testfixtures"
 )

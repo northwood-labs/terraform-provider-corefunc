@@ -14,6 +14,16 @@
   source      = 'configs/templates/.kiro/steering/go-code-conventions.md'
   destination = '.kiro/steering/go-code-conventions.md'
 
+[[files]]
+  stub        = 'configs/stubs/.kiro/steering/go-cli-application.md'
+  source      = 'configs/templates/.kiro/steering/go-cli-application.md'
+  destination = '.kiro/steering/go-cli-application.md'
+
+[[files]]
+  stub        = 'configs/stubs/.kiro/steering/golangci-lint-config-update.md'
+  source      = 'configs/templates/.kiro/steering/golangci-lint-config-update.md'
+  destination = '.kiro/steering/golangci-lint-config-update.md'
+
   #-------------------------------------------------------------------------------
   # GITHUB DIRECTORY
 
@@ -56,4 +66,4 @@
   destination = 'tools/Brewfile.golang'
 
   [files.post_update_hook]
-    bash = 'brew bundle --upgrade --upgrade-formulae --install --jobs=auto --file=tools/Brewfile.golang'
+    bash = 'brew bundle --upgrade --upgrade-formulae --install --file=tools/Brewfile.golang'
