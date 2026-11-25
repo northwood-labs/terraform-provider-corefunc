@@ -15,7 +15,7 @@ This project would not be possible without these other projects. Credit where cr
 * [`chanced/caps`](https://github.com/chanced/caps) — Handles the case manipulation.
 * [`mattn/go-runewidth`](https://github.com/mattn/go-runewidth) — Handles counting bytes in a character.
 * [`mitchellh/go-homedir`](https://github.com/mitchellh/go-homedir) — Handles looking-up a user's home directory without CGO.
-* [`nlnwa/whatwg-url`](https://github.com/nlnwa/whatwg-url) — Handles WHATWG spec-compliant URL parsing.
+* [`nlnwa/whatwg-url`](https://github.com/nationallibraryofnorway/whatwg-url) — Handles WHATWG spec-compliant URL parsing.
 
 ## Testing
 
@@ -24,7 +24,7 @@ This project would not be possible without these other projects. Credit where cr
 * [`gtramontina/ooze`](https://github.com/gtramontina/ooze) — Framework for mutation testing.
 * [`hashicorp/terraform-plugin-testing`](https://github.com/hashicorp/terraform-plugin-testing) — Framework for testing plugins.
 * [`orlangure/gocovsh`](https://github.com/orlangure/gocovsh) — Code coverage reporting.
-* [`stretchr/testify`](https://github.com/stretchr/testify) — Rock-solid assertion library.
+* [`stretchr/testify`](https://github.com/go-openapi/testify) — Rock-solid assertion library.
 * [`x/perf/benchstat`](https://pkg.go.dev/golang.org/x/perf/cmd/benchstat) — Benchmark data analysis.
 
 ## Project management

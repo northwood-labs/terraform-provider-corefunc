@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Auto-merge Dependabot PRs
     # @config-manager:start workflow-configs
-    timeout-minutes: 10
+    timeout-minutes: 2
     if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == github.event.pull_request.head.repo.full_name
     # @config-manager:end workflow-configs
     permissions:

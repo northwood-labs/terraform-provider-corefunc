@@ -1,16 +1,16 @@
 {
-  "version": "0.2.0",
   "configurations": [
     {
-      "name": "Debug Terraform Provider",
-      "type": "go",
-      "request": "launch",
-      "mode": "debug",
-      "program": "${workspaceFolder}",
-      "env": {},
       "args": [
         "-debug"
-      ]
+      ],
+      "env": {},
+      "mode": "debug",
+      "name": "Debug Terraform Provider",
+      "program": "${workspaceFolder}",
+      "request": "launch",
+      "type": "go"
     }
-  ]
+  ],
+  "version": "0.2.0"
 }

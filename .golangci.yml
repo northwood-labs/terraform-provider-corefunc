@@ -37,6 +37,7 @@ linters:
     - errorlint
     - exhaustive
     # - exhaustruct
+    # - exhaustruct_v5
     - exptostd
     - fatcontext
     # - forbidigo
@@ -284,7 +285,7 @@ linters:
             - github.com/lithammer/dedent
             - github.com/microcosm-cc/bluemonday
             - github.com/natefinch/atomic
-            - github.com/nlnwa/whatwg-url
+            - github.com/nationallibraryofnorway/whatwg-url
             - github.com/oklog/ulid
             - github.com/owenrumney/go-sarif
             - github.com/pelletier/go-toml/v2
@@ -362,7 +363,7 @@ linters:
             - pkg: "github.com/spf13/viper"
               desc: Use github.com/knadh/koanf instead.
 
-            - pkg: "github.com/stretchr/testify"
+            - pkg: "github.com/go-openapi/testify"
               desc: Use github.com/go-openapi/testify instead.
 
             - pkg: "go.uber.org/zap"
@@ -519,34 +520,30 @@ linters:
       # Default: [ switch ]
       check:
         - switch
-        - map
+        - mapliteral
 
       # Presence of "default" case in switch statements satisfies exhaustiveness,
       # even if all enum members are not listed.
       # Default: false
       default-signifies-exhaustive: true
 
-      # Enum members matching the supplied regex do not have to be listed in
-      # switch statements to satisfy exhaustiveness.
+      # Constant names matched by 'regexp' do not have to be included in case expressions.
       # Default: ""
-      ignore-enum-members: "Example.+"
+      ignore-constants:
+        - "Example.+"
 
-      # Enum types matching the supplied regex do not have to be listed in
-      # switch statements to satisfy exhaustiveness.
+      # Switch statements in which the type name is matched by 'regexp' are not checked.
       # Default: ""
-      ignore-enum-types: "Example.+"
+      ignore-types:
+        - "Example.+"
 
       # Consider enums only in package scopes, not in inner scopes.
       # Default: false
       package-scope-only: false
 
-      # Only run exhaustive check on switches with "//exhaustive:enforce" comment.
+      # Check only if it has '//exhaustive:enforce' comment.
       # Default: false
-      explicit-exhaustive-switch: false
-
-      # Only run exhaustive check on map literals with "//exhaustive:enforce" comment.
-      # Default: false
-      explicit-exhaustive-map: false
+      explicit-exhaustive: false
 
       # Switch statement requires default case even if exhaustive.
       # Default: false
@@ -3344,9 +3341,19 @@ formatters:
       # Default: ""
       module-path: ""
 
-      # Choose whether to use the extra rules.
-      # Default: false
-      extra-rules: true
+      extra:
+        # Groups function parameters with repeated types.
+        # Default: false
+        group-params: true
+
+        # Clothes naked returns in functions with named results.
+        # Default: false
+        clothe-returns: true
+
+        # Multi-line function calls with the opening parenthesis at the end of a
+        # line should place the closing parenthesis at the start of a line.
+        # Default: false
+        balance-calls: true
       # @config-manager:end formatters-settings-gofumpt
 
     goimports:

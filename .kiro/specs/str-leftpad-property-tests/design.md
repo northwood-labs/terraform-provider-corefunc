@@ -138,31 +138,31 @@ No persistent data models. All test data is ephemeral, generated per-run by Rapi
 
 _A property is a characteristic or behavior that should hold true across all valid executions of a system — essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees._
 
-### Property 1: output length invariant
+### Property 1: Output length invariant
 
 _For any_ string `str`, any non-negative `padWidth`, and any `padChar`, `len(StrLeftPad(str, padWidth, padChar))` shall equal `padWidth` when `len(str) < padWidth`, and shall equal `len(str)` when `len(str) >= padWidth`. Equivalently: `len(output) == max(len(str), padWidth)`.
 
 **Validates: Requirements 1.1, 1.2, 1.4.**
 
-### Property 2: content preservation (Suffix)
+### Property 2: Content preservation (Suffix)
 
 _For any_ string `str`, any `padWidth` (positive, zero, or negative), and any `padChar`, the output of `StrLeftPad(str, padWidth, padChar)` shall end with `str` as a suffix. That is, `strings.HasSuffix(output, str)` is always true.
 
 **Validates: Requirements 2.1.**
 
-### Property 3: pad character correctness
+### Property 3: Pad character correctness
 
 _For any_ string `str`, any `padWidth > len(str)`, and any `padChar`, every byte in the padding prefix `output[0 : padWidth-len(str)]` shall equal `padChar`. When no `padChar` is specified, every byte in the padding prefix shall equal `0x20` (space).
 
 **Validates: Requirements 2.2, 5.1, 5.2, 5.3.**
 
-### Property 4: idempotence
+### Property 4: Idempotence
 
 _For any_ string `str`, any `padWidth`, and any `padChar`, applying `StrLeftPad` twice with the same parameters produces the same result as applying it once: `StrLeftPad(StrLeftPad(str, w, c), w, c) == StrLeftPad(str, w, c)`.
 
 **Validates: Requirements 3.2.**
 
-### Property 5: identity (No-Op)
+### Property 5: Identity (No-Op)
 
 _For any_ string `str` and any `padChar`:
 
@@ -173,7 +173,7 @@ This subsumes the zero-width, negative-width, and already-long-enough cases.
 
 **Validates: Requirements 3.1, 3.3, 4.1, 4.2, 4.4, 5.4, 6.2.**
 
-### Property 6: monotonic growth (Metamorphic)
+### Property 6: Monotonic growth (Metamorphic)
 
 _For any_ string `str`, any `padWidth > len(str)`, and any `padChar`, increasing `padWidth` by one prepends exactly one `padChar` byte: `StrLeftPad(str, padWidth+1, padChar) == string(padChar) + StrLeftPad(str, padWidth, padChar)`.
 
@@ -192,7 +192,7 @@ No panics or errors are expected from `StrLeftPad` for any combination of inputs
 
 ## Testing strategy
 
-### Approach: dual testing (Property + Table-Driven)
+### Approach: Dual testing (Property + Table-Driven)
 
 The property tests complement (not replace) the existing test infrastructure:
 
