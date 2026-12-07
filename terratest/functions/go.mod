@@ -3,7 +3,7 @@ module github.com/northwood-labs/terraform-provider-corefunc/v2/terratest
 go 1.26.4
 
 require (
-	github.com/charmbracelet/lipgloss v1.1.1-0.20250404203927-76690c660834
+	github.com/charmbracelet/lipgloss v1.1.1
 	github.com/gruntwork-io/terratest v1.0.1
 	github.com/hairyhenderson/go-which v0.2.5
 	github.com/northwood-labs/terraform-provider-corefunc/v2 v2.3.0
