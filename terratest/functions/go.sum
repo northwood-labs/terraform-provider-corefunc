@@ -217,8 +217,8 @@ github.com/gruntwork-io/terratest v1.0.1 h1:5CCp4Matgw5S42t5VW79mLN3YcaN5cEqNpTp
 github.com/gruntwork-io/terratest v1.0.1/go.mod h1:2lK9XvvGJ+GhsvA6tO7LpALWG34nu+1QecgexHKAGZ8=
 github.com/gtramontina/ooze v0.2.0 h1:QDW1zeq1TQgTLbIWuk76GCgNV3adkamYxY1aJNYp/Bc=
 github.com/gtramontina/ooze v0.2.0/go.mod h1:e0dltGb+Ws7SQKfoj4XkKf9C/UaIAK2YGWbLKLPwL6k=
-github.com/hairyhenderson/go-which v0.2.5 h1:CnrWMn/LkrgeewG1gGzXiWdwSKJctiHigIt4dpQ4YyI=
-github.com/hairyhenderson/go-which v0.2.5/go.mod h1:pF+m35gGzSVht1bCdAmVorE47j17VsihYa6UVJNqktM=
+github.com/hairyhenderson/go-which v0.2.6 h1:M7b8qCmK0ULQXZf9RxE/JpgzsqhcQBH4DjjE/IaWi7o=
+github.com/hairyhenderson/go-which v0.2.6/go.mod h1:+XbKaBvpJHOwNqHxL7qVUDqljAuSYX7mg+yPV/SZBwM=
 github.com/hashicorp/errwrap v1.0.0/go.mod h1:YH+1FKiLXxHSkmPseP+kNlulaMuP3n2brvKWEqk/Jc4=
 github.com/hashicorp/errwrap v1.1.0 h1:OxrOeh75EUXMY8TBjag2fzXGZ40LB6IKw45YeGUDY2I=
 github.com/hashicorp/errwrap v1.1.0/go.mod h1:YH+1FKiLXxHSkmPseP+kNlulaMuP3n2brvKWEqk/Jc4=
